@@ -8,50 +8,90 @@
 
 ---
 
-## 🚀 Overview
+## Overview
 
-**Plotverse** is a unified Python library that combines the power of:
+**Plotverse** is a unified Python library combining:
 
-- 🐼 **Pandas** — full data manipulation capabilities  
-- 📊 **Matplotlib** — all `pyplot` functions available as `plt_`  
-- 🎨 **Seaborn** — all visualization functions available as `sns_`  
+- **Pandas** — full data manipulation capabilities directly at the top level (`pv.DataFrame`, `pv.read_csv`, etc.)
+- **Matplotlib** — `pyplot` APIs exposed with the `plt_` prefix (`pv.plt_plot`, `pv.plt_subplots`, etc.)
+- **Seaborn** — visualization APIs exposed with the `sns_` prefix (`pv.sns_heatmap`, `pv.sns_lineplot`, etc.)
 
-It provides a single, consistent interface for data analysis and visualization.
+It provides a single, consistent namespace for data analysis and visualization.
 
 ---
 
-## 📦 Installation
+## Installation
+
+Requires **Python 3.9+**.
 
 ```bash
 pip install plotverse
 ```
-🧠 Usage
-```
-Python
+
+---
+
+## Usage
+
+```python
 import plotverse as pv
 
 df = pv.DataFrame({
-    'x': [1, 2, 3],
-    'y': [4, 5, 6]
+    "x": [1, 2, 3, 4],
+    "y": [4, 5, 6, 8],
 })
 
-pv.plt_plot(df['x'], df['y'])
-pv.sns_heatmap(df.corr())
+pv.plt_plot(df["x"], df["y"])
+pv.plt_title("Sample Line Plot")
+pv.plt_show()
+
+pv.sns_heatmap(df.corr(), annot=True)
+pv.plt_show()
 ```
-🎨 Themes
-```
-Python
+
+---
+
+## Themes
+
+Themes can be imported from `plotverse.theme` or called directly from `plotverse`:
+
+```python
 from plotverse.theme import dark_mode, light_mode
 
 dark_mode()
-# switch back
+# Switch back to light mode
 light_mode()
 ```
-⚡ Features
-🔗 Unified API combining Pandas + Matplotlib + Seaborn
-📊 Access matplotlib functions using plt_ prefix
-🎨 Access seaborn functions using sns_ prefix
-🧠 Simplified workflow for data analysis
-🚀 Faster and cleaner visualization pipeline
-📄 License
-This project is licensed under the MIT License.
+
+Or via the top-level module:
+
+```python
+import plotverse as pv
+
+pv.dark_mode()
+pv.light_mode()
+```
+
+---
+
+## Features
+
+- Unified namespace combining **Pandas**, **Matplotlib**, and **Seaborn**
+- Access `matplotlib.pyplot` APIs using the `plt_` prefix without leaking stdlib internals
+- Access `seaborn` APIs using the `sns_` prefix
+- Built-in `dark_mode()` and `light_mode()` theme helpers
+- Clean `from plotverse import *` support without mutating upstream `pandas.__all__`
+
+---
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+```
+
+---
+
+## License
+
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.

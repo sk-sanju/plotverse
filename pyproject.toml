@@ -1,19 +1,53 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "plotverse"
-version = "0.0.9"
-description = "Data visualization library built with Pandas, Matplotlib, and Seaborn"
-authors = [
-  { name = "sanju", email = "sanjayskpy1@gmail.com" }
-]
+version = "0.1.0"
+description = "Unified data analysis and visualization library combining Pandas, Matplotlib, and Seaborn."
 readme = "README.md"
-license = { text = "MIT" }
-requires-python = ">=3.7"
-dependencies = [
-  "pandas==2.2.2",
-  "matplotlib==3.8.4",
-  "seaborn==0.13.2"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "Sanjay S", email = "sanjayskpy1@gmail.com" },
 ]
+keywords = ["pandas", "matplotlib", "seaborn", "data-visualization", "data-analysis"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "pandas>=2.0.0",
+  "matplotlib>=3.7.0",
+  "seaborn>=0.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sk-sanju/plotverse"
+Repository = "https://github.com/sk-sanju/plotverse"
+Issues = "https://github.com/sk-sanju/plotverse/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "build>=1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["plotverse*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

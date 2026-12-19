@@ -1,12 +1,12 @@
-# Theme utilities (optional customization)
-def dark_mode():
-    import seaborn as sns
-    import matplotlib.pyplot as plt
-    sns.set_theme(style="darkgrid")
-    plt.style.use("dark_background")
+"""Plotverse: Unified data analysis and visualization interface."""
 
-def light_mode():
-    import seaborn as sns
-    import matplotlib.pyplot as plt
-    sns.set_theme(style="whitegrid")
-    plt.style.use("default")
+from __future__ import annotations
+
+from . import core, theme
+from .core import *  # noqa: F401, F403
+from .core import __all__ as _core_all
+from .theme import dark_mode, light_mode
+
+__version__ = "0.1.0"
+
+__all__ = [*_core_all, "dark_mode", "light_mode", "theme", "__version__"]
