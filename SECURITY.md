@@ -19,7 +19,7 @@ Instead, report vulnerabilities privately using one of the following channels:
 
 1. **GitHub Security Advisories:** Open a private report at
    `https://github.com/sk-sanju/plotverse/security/advisories/new`.
-2. **Email:** Send details to **sanjayskpy1@gmail.com** with `[SECURITY] plotverse`
+2. **Email:** Send details to **sanjay@xenotrix.in** with `[SECURITY] plotverse`
    in the subject line.
 
 Please include as much of the following as possible to help investigate quickly:
